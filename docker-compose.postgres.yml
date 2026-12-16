@@ -26,7 +26,8 @@ services:
       redis:
         condition: service_started
   postgres:
-    image: postgres
+    # Upgrade the existing data directory before changing the PostgreSQL major version.
+    image: postgres:18
     restart: always
     volumes:
       - db_data_pg:/var/lib/postgresql/data
